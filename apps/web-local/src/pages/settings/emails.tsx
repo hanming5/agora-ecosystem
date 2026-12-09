@@ -401,13 +401,15 @@ export default function EmailsPage() {
                                     if (file && editorRef.current) {
                                       const reader = new FileReader();
                                       reader.onload = (event) => {
+                                        const editor = editorRef.current;
+                                        if (!editor) return;
                                         const logoUrl = event.target?.result as string;
                                         const logoHtml = `<div style="text-align: center; margin-bottom: 20px;"><img src="${logoUrl}" alt="Logo" style="max-width: 200px; height: auto;" /></div>`;
                                         
                                         // Insertar logo al inicio del contenido editable
-                                        const currentContent = editorRef.current.innerHTML;
-                                        editorRef.current.innerHTML = logoHtml + currentContent;
-                                        setEditorContent(editorRef.current.innerHTML);
+                                        const currentContent = editor.innerHTML;
+                                        editor.innerHTML = logoHtml + currentContent;
+                                        setEditorContent(editor.innerHTML);
                                       };
                                       reader.readAsDataURL(file);
                                     }
